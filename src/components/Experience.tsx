@@ -15,9 +15,10 @@ export default function Experience() {
     onValue(expRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        const list = Object.keys(data).map(k => ({ id: k, ...data[k] }));
-        // Combine dynamic data with static resume data
-        setExperiences([...list]);
+        const list = Object.keys(data).map(k => ({ id: k, ...data[k] })) as ExperienceType[];
+        // Sort experiences by start_date descending (newest on top, oldest at the bottom)
+        list.sort((a, b) => b.start_date.localeCompare(a.start_date));
+        setExperiences(list);
       } else {
         setExperiences([]);
       }
@@ -55,10 +56,10 @@ export default function Experience() {
                       <Calendar size={14} />
                       <span className="text-xs font-bold tracking-wider uppercase">{exp.start_date} - {exp.end_date || 'Present'}</span>
                     </div>
-                    
+
                     <h3 className="text-xl font-bold text-white mb-1">{exp.job_title}</h3>
                     <p className="text-blue-400 font-semibold mb-4">{exp.company}</p>
-                    
+
                     <ul className={`space-y-2 text-slate-400 text-sm leading-relaxed ${index % 2 === 0 ? 'md:text-right' : ''}`}>
                       {exp.description.map((item, i) => (
                         <li key={i} className="relative">
