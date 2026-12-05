@@ -1,34 +1,6 @@
-import { useEffect, useState } from 'react';
-import { db } from '../lib/firebase';
-import { ref, get } from 'firebase/database';
-import { MapPin, GraduationCap, Code, Users } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 
 export default function About() {
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        // Updated to use Realtime Database reference
-        const settingsRef = ref(db, 'settings/profile');
-        const snapshot = await get(settingsRef);
-        if (snapshot.exists()) {
-          setPhotoUrl(snapshot.val().photoUrl);
-        }
-      } catch (error) {
-        console.error("Error fetching settings:", error);
-      }
-    };
-    fetchSettings();
-  }, []);
-
-  const highlights = [
-    { icon: <Code size={24} />, title: 'Tech Stack', description: 'Laravel, CodeIgniter, MERN Stack, PHP' },
-    { icon: <MapPin size={24} />, title: 'Location', description: 'Rajkot, India' },
-    { icon: <GraduationCap size={24} />, title: 'Education', description: 'MSc IT Student' },
-    { icon: <Users size={24} />, title: 'Collaboration', description: 'Team Player & Problem Solver' }
-  ];
-
   return (
     <section id="about" className="py-24 bg-slate-900 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -75,13 +47,11 @@ export default function About() {
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[2.5rem] blur-2xl opacity-20 animate-pulse"></div>
                 <div className="relative p-3 bg-white/5 border border-white/10 rounded-[2.5rem] backdrop-blur-sm">
                   <div className="aspect-square rounded-[2rem] overflow-hidden bg-slate-800">
-                    {photoUrl ? (
-                      <img src={photoUrl} alt="Profile" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-600">
-                        <Users size={64} />
-                      </div>
-                    )}
+                    <img
+                      src="/mypic/linkedinpic.jpg"
+                      alt="Brijesh Tankariya"
+                      className="w-full h-full object-cover object-[center_20%] hover:scale-110 transition-transform duration-700"
+                    />
                   </div>
                   
                   {/* Floating Badge */}

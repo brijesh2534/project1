@@ -1,4 +1,4 @@
-import { GraduationCap, Award } from 'lucide-react';
+import { GraduationCap, Award, FolderOpen, FileText, Download } from 'lucide-react';
 
 export default function Education() {
   const education = [
@@ -58,6 +58,79 @@ export default function Education() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div id="study-details" className="max-w-4xl mx-auto mt-16 scroll-mt-24">
+          <div className="text-center mb-8">
+            <h3 className="text-3xl font-bold text-white mb-3">Study Details</h3>
+            <p className="text-slate-400">Course syllabus and study materials</p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 overflow-hidden shadow-2xl">
+            <div className="flex items-center gap-3 px-6 py-4 border-b border-slate-700 bg-slate-800">
+              <FolderOpen size={20} className="text-cyan-400" />
+              <span className="font-semibold text-white">Study Resources</span>
+            </div>
+
+            <div className="divide-y divide-slate-700/70">
+              <div>
+                <div className="flex items-center gap-3 px-6 py-4 text-slate-200">
+                  <FolderOpen size={18} className="text-cyan-400" />
+                  <span className="font-medium">syllabus</span>
+                </div>
+                <div className="grid gap-2 px-6 pb-4 pl-12">
+                  {[
+                    { name: '1-2_syllabus.pdf', href: '/syllabus/1-2_syllabus.pdf' },
+                    { name: 'syllabus-sem 3-4.pdf', href: '/syllabus/syllabus-sem%203-4.pdf' }
+                  ].map((file) => (
+                    <a
+                      key={file.name}
+                      href={file.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-700/70 transition-colors"
+                    >
+                      <span className="flex items-center gap-3">
+                        <FileText size={17} className="text-red-400" />
+                        {file.name}
+                      </span>
+                      <Download size={17} className="text-slate-500 group-hover:text-cyan-400 transition-colors" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-3 px-6 py-4 text-slate-200">
+                  <FolderOpen size={18} className="text-cyan-400" />
+                  <span className="font-medium">syllabus_material</span>
+                </div>
+                <div className="px-6 pb-4 pl-12">
+                  <div className="grid gap-2">
+                    {[
+                      { name: 'Java Unit 1.pdf', href: '/syllabus_material/unit_1.pdf' },
+                      { name: 'Unit 1 Java Program Practice.pdf', href: '/syllabus_material/Unit%201%20Java%20Program%20Practice.pdf' },
+                      { name: 'BCA-4 CS-22 Java 95 Programs.pdf', href: '/syllabus_material/BCA-4%20CS-22%20Java%2095%20Programs.pdf' }
+                    ].map((file) => (
+                      <a
+                        key={file.name}
+                        href={file.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-700/70 transition-colors"
+                      >
+                        <span className="flex items-center gap-3">
+                          <FileText size={17} className="text-red-400" />
+                          {file.name}
+                        </span>
+                        <Download size={17} className="text-slate-500 group-hover:text-cyan-400 transition-colors" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
