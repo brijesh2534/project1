@@ -61,7 +61,7 @@ export default function About() {
                     </div>
                     <div>
                       <div className="text-xs text-slate-400 font-medium">Education</div>
-                      <div className="text-sm font-bold text-white">MSc IT Student</div>
+                      <div className="text-sm font-bold text-white">MSc IT Graduate</div>
                     </div>
                   </div>
                 </div>
