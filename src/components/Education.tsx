@@ -109,7 +109,7 @@ export default function Education() {
                   <div className="grid gap-2">
                     {[
                       { name: 'Java Unit 1.pdf', href: '/syllabus_material/unit_1.pdf' },
-                      { name: 'Unit 1 Java Program Practice.pdf', href: '/syllabus_material/Unit%201%20Java%20Program%20Practice.pdf' },
+                      { name: 'Unit 1 Java Program Practice New.pdf', href: '/syllabus_material/Unit%201%20Java%20Program%20Practice%20New.pdf' },
                       { name: 'BCA-4 CS-22 Java 95 Programs.pdf', href: '/syllabus_material/BCA-4%20CS-22%20Java%2095%20Programs.pdf' }
                     ].map((file) => (
                       <a
